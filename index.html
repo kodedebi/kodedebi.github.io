@@ -1,8 +1,320 @@
-<html>
-	<head>
-		<title></title>
-	</head>
-	<body>
-		<h1>test page</h1>
-	</body>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Debi Aridiawan - Short Bio</title>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --accent: #0f4c81;
+      --border: #e5e7eb;
+      --btn-bg: #f3f4f6;
+      --btn-hover: #e5e7eb;
+    }
+
+    body.dark {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --border: #334155;
+      --btn-bg: #0f172a;
+      --btn-hover: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .wrapper {
+      max-width: 720px;
+      margin: 0 auto;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    header {
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.85rem;
+      line-height: 1.25;
+    }
+
+    .role {
+      margin: 0 0 8px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .tagline {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text);
+      background-color: var(--btn-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    button:hover {
+      background-color: var(--btn-hover);
+    }
+
+    section {
+      padding: 22px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.2rem;
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.925rem;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      background-color: var(--btn-bg);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .contact-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .status-text {
+      font-size: 0.85rem;
+      color: var(--accent);
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    @media (max-width: 600px) {
+      .wrapper {
+        padding: 20px;
+      }
+
+      header h1 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <header>
+      <div class="header-top">
+        <div>
+          <h1>Debi Aridiawan</h1>
+          <p class="role">IT Enthusiast</p>
+        </div>
+        <button id="themeToggle" type="button" aria-label="Ganti mode gelap atau terang">
+          Mode Gelap
+        </button>
+      </div>
+      <p class="tagline">Fokus pada infrastruktur Linux, jaringan, otomasi, dan aplikasi web ringan.</p>
+    </header>
+
+    <main>
+      <section id="about">
+        <h2>Tentang Saya</h2>
+        <p>
+          Saya bekerja di bidang pengelolaan infrastruktur TI, jaringan, dan pengembangan
+          aplikasi web. Terbiasa menangani server Linux, konfigurasi jaringan, serta
+          pembuatan aplikasi internal.
+        </p>
+        <p>
+          Di luar pekerjaan utama, saya senang bereksperimen dengan server rumahan,
+          pemrograman tingkat rendah, dan eksplorasi teknologi baru.
+        </p>
+      </section>
+
+      <section id="experience">
+        <h2>Pengalaman Kerja</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Periode</th>
+                <th>Posisi &amp; Instansi</th>
+                <th>Fokus Utama</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>2017 – Sekarang</td>
+                <td><strong>IT Coordinator</strong><br />Perusahaan Logistik</td>
+                <td>Administrasi server Linux, jaringan, dukungan teknis, dan aplikasi internal.</td>
+              </tr>
+              <tr>
+                <td>2015 – 2016</td>
+                <td><strong>Freelancer</strong><br />Proyek &amp; Tim Internal</td>
+                <td>Pengembangan aplikasi web, manajemen basis data, payrol, HCIS , POS, dan otomasi tugas rutin.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="skills">
+        <h2>Keahlian</h2>
+        <ul>
+          <li><strong>Sistem &amp; Server:</strong> Linux (Debian/Ubuntu), Virtualisasi, Web Server</li>
+          <li><strong>Jaringan:</strong> Routing, VPN, Switching, Manajemen Akses</li>
+          <li><strong>Pemrograman &amp; Web:</strong> HTML, CSS, JavaScript, PHP, C, Bash, SQL</li>
+          <li><strong>Basis Data:</strong> MySQL, PostgreSQL</li>
+        </ul>
+      </section>
+
+      <section id="contact">
+        <h2>Kontak</h2>
+        <p>Silakan hubungi saya melalui kanal berikut:</p>
+        <ul>
+          <li class="contact-item">
+            <span>Email: <a id="emailLink" href="mailto:nama@domain.com">lowdebi@gmail.com</a></span>
+            <button id="copyEmailBtn" type="button">Salin Email</button>
+            <span id="copyStatus" class="status-text" aria-live="polite"></span>
+          </li>
+          <li>GitHub: <a href="https://github.com/kodedebi" target="_blank" rel="noopener noreferrer">github.com/kodedebi</a></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 Debi Aridiawan</p>
+    </footer>
+  </div>
+
+  <script>
+    const themeToggle = document.getElementById("themeToggle");
+    const copyEmailBtn = document.getElementById("copyEmailBtn");
+    const emailLink = document.getElementById("emailLink");
+    const copyStatus = document.getElementById("copyStatus");
+
+    function updateThemeButton() {
+      const isDark = document.body.classList.contains("dark");
+      themeToggle.textContent = isDark ? "Mode Terang" : "Mode Gelap";
+    }
+
+    themeToggle.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      updateThemeButton();
+    });
+
+    copyEmailBtn.addEventListener("click", async () => {
+      const emailText = emailLink.textContent.trim();
+      try {
+        await navigator.clipboard.writeText(emailText);
+        copyStatus.textContent = "Tersalin ke clipboard!";
+      } catch (err) {
+        copyStatus.textContent = "Gagal menyalin otomatis.";
+      }
+
+      setTimeout(() => {
+        copyStatus.textContent = "";
+      }, 2000);
+    });
+  </script>
+</body>
 </html>
