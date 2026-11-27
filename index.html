@@ -281,10 +281,8 @@
         <h2>Kontak</h2>
         <p>Silakan hubungi saya melalui kanal berikut:</p>
         <ul>
-          <li class="contact-item">
+          <li>
             <span>Email: <a id="emailLink" href="mailto:nama@domain.com">lowdebi@gmail.com</a></span>
-            <button id="copyEmailBtn" type="button">Salin Email</button>
-            <span id="copyStatus" class="status-text" aria-live="polite"></span>
           </li>
           <li>GitHub: <a href="https://github.com/kodedebi" target="_blank" rel="noopener noreferrer">github.com/kodedebi</a></li>
         </ul>
@@ -312,19 +310,6 @@
       updateThemeButton();
     });
 
-    copyEmailBtn.addEventListener("click", async () => {
-      const emailText = emailLink.textContent.trim();
-      try {
-        await navigator.clipboard.writeText(emailText);
-        copyStatus.textContent = "Tersalin ke clipboard!";
-      } catch (err) {
-        copyStatus.textContent = "Gagal menyalin otomatis.";
-      }
-
-      setTimeout(() => {
-        copyStatus.textContent = "";
-      }, 2000);
-    });
-  </script>
+     </script>
 </body>
 </html>
